@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Personal Website.</title>
+  <link rel="icon" type="image/x-icon" href="Image\Icon.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+body {
+  background-image: url('Image/Background.jpg');
+ background-repeat: no-repeat; 
+ background-attachment: fixed;
+  background-size: 100% 100%;
+}
+
+</style>
+</head>
+<body>
+    <div class="container">
+    <!-- Navigation Bar -->
+    <nav>
+      <a href="index.html" class="brand">NHS Space</a>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="biodata.html">Biodata</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="family.html">Family</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="journal.html">Journal</a></li>
+      </ul>
+      <!-- Accessibility Controls -->
+      <div class="access-btn">
+        <button type="button" onclick="changeFontSize(1)" title="Increase Text Size">A+</button>
+<button type="button" onclick="changeFontSize(-1)" title="Decrease Text Size">A-</button>
+<button type="button" onclick="resetFontSize()" title="Reset Text Size">↺</button>
+      </div>
+    </nav>
+
+    <!-- Bento Grid Layout -->
+    <main class="bento-grid">
+      
+      <!-- Left Column: Stand-Alone Profile Card -->
+      <section class="bento-card card-hero">
+        <img src="Image/Profile.png" alt="Huda Profile Photo" class="profile-pic">
+        <div>
+          <p><strong>Hello &amp; Welcome, ⸜(｡˃ ᵕ ˂ )⸝♡!</strong></p>
+          <h1>I am Huda</h1>
+          <p style="margin-top: 10px; line-height: 1.6;">
+            A student at <abbr title="Universiti Teknologi MARA">UiTM</abbr> | Course: <b>CDIM110</b> 
+            (<i>Diploma in Information Management</i>), Final Year.
+          </p>
+          <a href="biodata.html" class="btn-primary">About Me &rarr;</a>
+        </div>
+      </section>
+
+      <!-- Right Column: 2x2 Grid for the Other 4 Cards -->
+      <div class="right-grid">
+        
+        <!-- Card 2: Live Clock & Date -->
+        <section class="bento-card">
+          <h3>🕒 Current Time</h3>
+          <div id="live-clock" class="clock-display">00:00:00</div>
+          <p id="live-date">Loading date...</p>
+          <hr style="margin: 12px 0; border: 0.5px solid rgba(0,0,0,0.1);">
+          <p style="font-size: 0.85rem;">📍 Kuala Lumpur time </p>
+        </section>
+
+       <div class="bento-card music-card">
+  <h3 style="margin: 0 0 10px 0;">🎵 Favourite Songs</h3>
+
+  <!-- Elemen Audio Tersembunyi -->
+  <audio id="bgMusicPlayer"></audio>
+
+  <!-- Senarai Lagu (Boleh Scroll bila lebih 3 lagu) -->
+  <ul class="song-list" id="songList">
+    <li class="song-item active-song" onclick="selectSong(0)" data-src="Audio/song1.mp3">
+      <div>
+        <strong>1. One Of The Girls</strong>
+        <span>The Weeknd, JENNIE &amp; Lily-Rose Depp</span>
+      </div>
+      <span class="play-badge">▶</span>
+    </li>
+
+    <li class="song-item" onclick="selectSong(1)" data-src="Audio/song2.mp4">
+      <div>
+        <strong>2. Everybody's Safe Until...</strong>
+        <span>Paris Texas</span>
+      </div>
+      <span class="play-badge">▶</span>
+    </li>
+
+    <li class="song-item" onclick="selectSong(2)" data-src="Audio/song3.mpeg">
+      <div>
+        <strong>3. Not Like Us</strong>
+        <span>Kendrick Lamar</span>
+      </div>
+      <span class="play-badge">▶</span>
+    </li>
+
+    <!-- Contoh Lagu ke-4 (Nanti copy-paste <li> ni je kalau nak tambah lagi) -->
+    <li class="song-item" onclick="selectSong(3)" data-src="Audio/song4.mpeg">
+      <div>
+        <strong>4. Merry Christmas, Please Don't Call</strong>
+        <span>Bleachers</span>
+      </div>
+      <span class="play-badge">▶</span>
+    </li>
+    <li class="song-item" onclick="selectSong(4)" data-src="Audio/song5.mp4">
+      <div>
+        <strong>5. Multo</strong>
+        <span>Cup of Joe</span>
+      </div>
+      <span class="play-badge">▶</span>
+    </li>
+  </ul>
+
+  <!-- Kawalan Muzik di Bawah (Muncul bila Hover atau Tengah Main) -->
+  <div class="player-dock" id="playerDock">
+    <!-- Bar Masa & Minit -->
+    <div class="progress-wrapper">
+      <span id="currentTime">0:00</span>
+      <input type="range" id="seekBar" value="0" min="0" max="100" step="1">
+      <span id="totalDuration">0:00</span>
+    </div>
+
+    <!-- Baris Kawalan: Butang Lagu & Volume -->
+    <div class="controls-row">
+      <!-- Butang Previous, Play/Pause, Next -->
+      <div class="music-controls">
+        <button type="button" class="ctrl-btn" onclick="prevSong()" title="Previous Song">&#9198;</button>
+        <button type="button" id="playPauseBtn" class="ctrl-btn main-play" onclick="togglePlayPause()" title="Play / Pause">&#9654;</button>
+        <button type="button" class="ctrl-btn" onclick="nextSong()" title="Next Song">&#9197;</button>
+      </div>
+
+      <!-- Kawalan Sound Volume -->
+      <div class="volume-wrapper">
+        <button type="button" id="muteBtn" class="vol-icon-btn" onclick="toggleMute()" title="Mute / Unmute">🔊</button>
+        <input type="range" id="volumeBar" min="0" max="1" step="0.05" value="0.8" title="Volume">
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Card 4: Vibe Check (Auto-Fit Random GIF on Refresh) -->
+        <section class="bento-card" style="text-align: center;">
+          <h3>Current mood</h3>
+          <div style="margin-top: 10px; display: flex; justify-content: center; align-items: center;">
+            <img id="vibe-gif" src="Image/gif1.gif" alt="Vibe Check GIF" 
+              style="max-width: 100%; max-height: 145px; width: auto; height: auto; object-fit: contain; border-radius: 14px; border: 3px solid #FFFFFF; box-shadow: 0 4px 12px rgba(10, 25, 86, 0.18);">
+          </div>
+        </section>
+
+        <!-- Card 5: Clickable Social Icons (Centered) -->
+        <section class="bento-card" style="text-align: center; align-items: center;">
+          <h3>*ੈ. Mysocial ϑϱ˚*</h3>
+          <p style="margin: 8px 0 16px; font-size: 0.9rem;">
+            Find me on my socials:
+          </p>
+          <div class="social-icons" style="justify-content: center;">
+            <!-- TikTok Icon -->
+            <a href="https://www.tiktok.com/@syhlry" target="_blank" title="TikTok" aria-label="TikTok">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+            </a>
+
+            <!-- Instagram Icon -->
+            <a href="https://www.instagram.com/hudarnit/" target="_blank" title="Instagram" aria-label="Instagram">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+
+            <!-- Threads Icon -->
+            <a href="https://www.threads.com/@hudarnit?hl=en" target="_blank" title="Threads" aria-label="Threads">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/>
+              </svg>
+            </a>
+          </div>
+        </section>
+
+    <footer>
+      <p>
+        <strong>Statement of Responsibility:</strong> Created &amp; maintained by Nurulhuda Syafiqah for IMD318 &nbsp;|&nbsp; 
+        &copy; 2026 NHS Space. All Rights Reserved. &nbsp;|&nbsp; 
+        <b>Created:</b> 15 Nov 2026 &nbsp;|&nbsp; <b>Last Updated:</b> 2 Dec 2026
+      </p>
+    </footer>
+  </div>
+
+  <!-- JavaScript for Clock, Welcome Message & Accessibility -->
+  <script>
+    window.onload = function() {
+      console.log("Welcome to Nurulhuda's Personal Website!");
+    };
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('live-clock').textContent = now.toLocaleTimeString('en-US');
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('live-date').textContent = now.toLocaleDateString('en-GB', options);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+   let currentSize = 100; // Saiz asal dalam peratus (100%)
+
+function changeFontSize(step) {
+  // Hadkan pembesaran antara 80% hingga 130% supaya layout tak pecah
+  if (step > 0 && currentSize < 130) {
+    currentSize += 10;
+  } else if (step < 0 && currentSize > 80) {
+    currentSize -= 10;
+  }
+  document.documentElement.style.fontSize = currentSize + "%";
+}
+
+function resetFontSize() {
+  currentSize = 100;
+  document.documentElement.style.fontSize = "100%";
+  document.body.style.fontSize = ""; // Padam gaya lama kalau ada
+}
+    // 4. Switchable GIF Script
+    const gifList = [
+      "Image/gif1.gif",
+      "Image/gif2.gif",
+      "Image/gif3.gif",
+      "Image/gif4.gif",
+      "Image/gif5.gif",
+      "Image/gif6.gif",
+      "Image/gif7.gif",
+      "Image/gif8.gif",
+      "Image/gif9.gif",
+      "Image/gif10.gif",
+      "Image/gif11.gif",
+      "Image/gif12.gif"
+    ];
+    const randomIndex = Math.floor(Math.random() * gifList.length);
+    document.getElementById('vibe-gif').src = gifList[randomIndex];
+
+    const musicCard = document.querySelector('.music-card');
+const audioPlayer = document.getElementById('bgMusicPlayer');
+const playPauseBtn = document.getElementById('playPauseBtn');
+const songItems = document.querySelectorAll('.song-item');
+const seekBar = document.getElementById('seekBar');
+const currentTimeEl = document.getElementById('currentTime');
+const totalDurationEl = document.getElementById('totalDuration');
+let currentSongIndex = 0;
+
+if (songItems.length > 0) {
+  audioPlayer.src = songItems[0].getAttribute('data-src');
+}
+
+function formatTime(sec) {
+  if (isNaN(sec)) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+function selectSong(index) {
+  currentSongIndex = index;
+
+  songItems.forEach((item, idx) => {
+    item.classList.toggle('active-song', idx === index);
+    item.querySelector('.play-badge').innerHTML = (idx === index) ? '&#9835;' : '&#9654;';
+  });
+
+  audioPlayer.src = songItems[index].getAttribute('data-src');
+  audioPlayer.play();
+  playPauseBtn.innerHTML = '&#10074;&#10074;';
+  musicCard.classList.add('is-playing');
+}
+
+function togglePlayPause() {
+  if (!audioPlayer.src && songItems.length > 0) {
+    selectSong(0);
+    return;
+  }
+
+  if (audioPlayer.paused) {
+    audioPlayer.play();
+    playPauseBtn.innerHTML = '&#10074;&#10074;';
+    songItems[currentSongIndex].querySelector('.play-badge').innerHTML = '&#9835;';
+    musicCard.classList.add('is-playing');
+  } else {
+    audioPlayer.pause();
+    playPauseBtn.innerHTML = '&#9654;';
+    songItems[currentSongIndex].querySelector('.play-badge').innerHTML = '&#10074;&#10074;';
+    musicCard.classList.remove('is-playing');
+  }
+}
+
+function nextSong() {
+  let nextIndex = (currentSongIndex + 1) % songItems.length;
+  selectSong(nextIndex);
+}
+
+function prevSong() {
+  let prevIndex = (currentSongIndex - 1 + songItems.length) % songItems.length;
+  selectSong(prevIndex);
+}
+
+// Kemas kini minit & garis masa semasa lagu berjalan
+audioPlayer.addEventListener('loadedmetadata', () => {
+  totalDurationEl.innerText = formatTime(audioPlayer.duration);
+});
+
+audioPlayer.addEventListener('timeupdate', () => {
+  if (audioPlayer.duration) {
+    seekBar.value = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+    currentTimeEl.innerText = formatTime(audioPlayer.currentTime);
+    totalDurationEl.innerText = formatTime(audioPlayer.duration);
+  }
+});
+
+// Benarkan user seret/klik garis masa untuk lompat minit
+seekBar.addEventListener('input', () => {
+  if (audioPlayer.duration) {
+    audioPlayer.currentTime = (seekBar.value / 100) * audioPlayer.duration;
+  }
+});
+
+audioPlayer.addEventListener('ended', nextSong);
+const volumeBar = document.getElementById('volumeBar');
+const muteBtn = document.getElementById('muteBtn');
+
+// Set volume awal kepada 80%
+audioPlayer.volume = 0.8;
+
+// Laras kelantangan bunyi bila seret slider
+volumeBar.addEventListener('input', () => {
+  audioPlayer.volume = volumeBar.value;
+  audioPlayer.muted = (volumeBar.value == 0);
+  updateVolumeIcon();
+});
+
+// Mute / Unmute bila klik ikon speaker
+function toggleMute() {
+  audioPlayer.muted = !audioPlayer.muted;
+  updateVolumeIcon();
+}
+
+function updateVolumeIcon() {
+  if (audioPlayer.muted || audioPlayer.volume == 0) {
+    muteBtn.innerText = '🔇';
+  } else if (audioPlayer.volume < 0.5) {
+    muteBtn.innerText = '🔉';
+  } else {
+    muteBtn.innerText = '🔊';
+  }
+}
+  </script>
+    </body>
+</html>

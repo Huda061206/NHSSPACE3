@@ -1,0 +1,1362 @@
+/* Import Font Moden dari Google Fonts */
+
+@import url('https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&family=Shantell+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Shantell Sans', cursive, sans-serif;
+}
+/* Font untuk semua tajuk (Headings) */
+h1, h2, h3, nav .brand {
+  font-family: 'Changa One', sans-serif;
+  letter-spacing: 0.5px;
+}
+body {
+  background-image: url('Image/Brgnd.jpg');
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  color: #0F172A;
+  padding: 25px;
+  transition: all 0.3s ease;
+}
+
+/* Mod Kontras Tinggi (Accessibility) */
+body.high-contrast {
+  background-image: none;
+  background-color: #000000;
+  color: #FFFF00;
+}
+body.high-contrast .bento-card,
+body.high-contrast nav,
+body.high-contrast footer {
+  background: #111111;
+  color: #FFFF00;
+  border-top: 2px solid #FFFF00; border-radius: 0;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* Navigasi Gaya Pil Kaca Lutsinar */
+nav {
+  background: rgba(10, 25, 86, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 14px 28px;
+  border-radius: 50px; /* Bentuk pil moden */
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(10, 25, 86, 0.2);
+}
+
+nav .brand {
+  color: #FFFFFF;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+}
+a.brand,
+a.brand:visited {
+  text-decoration: none;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+a.brand:hover {
+  color: #FFFFFF;
+  opacity: 0.85;
+  transform: scale(1.03);
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #E2E8F0;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 7px 14px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  background-color: #FFFFFF;
+  color: #0A1956;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.4);
+}
+
+.access-btn button {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 5px 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-left: 4px;
+  transition: 0.2s;
+}
+
+.access-btn button:hover {
+  background: #FFFFFF;
+  color: #0A1956;
+}
+
+/* Susunan Utama: Kiri (Profil Stand-Alone) & Kanan (Grid 4 Kotak) */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr; /* Kiri 1 bahagian (33%), Kanan 2 bahagian (67%) */
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* Kad Glassmorphism Lutsinar */
+.bento-card {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  padding: 26px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bento-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(10, 25, 86, 0.15);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.bento-card h3 {
+  font-size: 1.35rem;
+  color: #0A1956;
+}
+
+/* Kotak Profil Utama (Memanjang 2 Baris di Sebelah Kiri) */
+.card-hero {
+  grid-row: span 2; /* Memanjang dari atas ke bawah merentasi 2 baris */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  padding: 35px 25px;
+}
+
+.card-hero h1 {
+  font-size: 2.3rem;
+  color: #0A1956;
+  margin-top: 8px;
+  font-weight: 400;
+}
+
+.profile-pic {
+  width: 165px;
+  height: 165px;
+  border-radius: 28px;
+  object-fit: cover;
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 8px 20px rgba(10, 25, 86, 0.2);
+  margin-bottom: 18px;
+  transform: rotate(-2deg);
+  transition: transform 0.3s ease;
+}
+
+.profile-pic:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+
+/* Susunan Grid 2x2 Supaya Kedua-Dua Lajur Sama Lebar */
+.right-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.btn-primary {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 11px 24px;
+  background: linear-gradient(135deg, #0A1956, #1E3A8A);
+  color: #FFFFFF;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  box-shadow: 0 4px 14px rgba(10, 25, 86, 0.3);
+  transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+  transform: scale(1.04);
+}
+
+/* Jam Digital */
+.clock-display {
+  font-family: 'Changa One', sans-serif;
+  font-size: 2.2rem;
+  color: #0A1956;
+  margin: 10px 0;
+  letter-spacing: 1px;
+}
+
+/* Senarai Custom Marker Bintang (Sesuai dengan Background!) */
+ul.custom-list {
+  list-style-type: "✦ ";
+  padding-left: 20px;
+  margin-top: 10px;
+  line-height: 1.9;
+}
+
+a {
+  color: #1E3A8A;
+  font-weight: 600;
+}
+/* Ikon Media Sosial Bulat */
+.social-icons {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0A1956, #1E3A8A);
+  color: #FFFFFF;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(10, 25, 86, 0.25);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.social-icons a:hover {
+  transform: translateY(-4px) scale(1.08);
+  background: #3B82F6;
+}
+/* Custom Music Player */
+.music-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 8px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(10, 25, 86, 0.15);
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.album-cover {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #0A1956;
+  animation: spinVinyl 8s linear infinite;
+  animation-play-state: paused;
+}
+
+.album-cover.playing {
+  animation-play-state: running;
+}
+
+@keyframes spinVinyl {
+  100% { transform: rotate(360deg); }
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0; /* Wajib ada supaya teks panjang boleh jadi '...' */
+  overflow: hidden;
+}
+
+.track-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #0A1956;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist {
+  font-size: 0.74rem;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.play-control {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #0A1956, #1E3A8A);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(10, 25, 86, 0.25);
+  transition: transform 0.2s;
+}
+
+.play-control:hover {
+  transform: scale(1.08);
+}
+.nav-track-btn {
+  background: rgba(10, 25, 86, 0.1);
+  border: none;
+  color: #0A1956;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.nav-track-btn:hover {
+  background: rgba(10, 25, 86, 0.22);
+  transform: scale(1.08);
+}
+/* Footer Kaca Lutsinar */
+/* Tambah ruang di bawah body supaya kandungan tak tertutup oleh footer */
+body {
+  background-image: url('Image/Brgnd.jpg');
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  color: #0F172A;
+  padding: 25px 25px 75px 25px;
+  padding-bottom: 65px;
+  transition: all 0.3s ease;
+}
+
+/* Footer Jalur Penuh di Bawah Skrin (Tanpa Kotak Kad) */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(10, 25, 86, 0.92); /* Biru navy gelap senada dengan navbar */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #E2E8F0;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.8rem;
+  z-index: 100;
+}
+
+footer strong, footer b {
+  color: #FFFFFF;
+}
+/* Gaya Jadual Biodata (Glassmorphism Table) */
+.bio-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 0.92rem;
+}
+
+.bio-table th, .bio-table td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(10, 25, 86, 0.12);
+}
+
+.bio-table th {
+  width: 35%;
+  color: #0A1956;
+  font-weight: 700;
+}
+
+.bio-table tr:last-child th,
+.bio-table tr:last-child td {
+  border-bottom: none;
+}
+
+.bio-table tr:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Tag Hobi / Minat (Pills) */
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tag-list li {
+  background: rgba(10, 25, 86, 0.1);
+  color: #0A1956;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(10, 25, 86, 0.15);
+}
+
+/* Moto Hidup (Blockquote) */
+.motto-box {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.65);
+  border-left: 4px solid #0A1956;
+  border-radius: 0 12px 12px 0;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #1E293B;
+}
+
+/* Sokongan High Contrast untuk Biodata */
+body.high-contrast .bio-table th,
+body.high-contrast .bio-table td {
+  border-bottom: 1px solid #FFFF00;
+  color: #FFFF00;
+}
+
+body.high-contrast .tag-list li,
+body.high-contrast .motto-box {
+  background: #000000;
+  color: #FFFF00;
+  border-color: #FFFF00;
+}
+/* Gaya Vertical Timeline untuk Experience & Education */
+.timeline {
+  position: relative;
+  margin-top: 16px;
+  padding-left: 0px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 22px;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(10, 25, 86, 0.12);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.timeline-item:hover {
+  transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+
+.timeline-date {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #0A1956;
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+
+.timeline-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #0A1956;
+  margin-bottom: 2px;
+}
+
+.timeline-org {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.timeline-desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  padding-left: 18px;
+  color: #1E293B;
+}
+
+/* Gaya Skill Progress Bar */
+.skill-item {
+  margin-top: 12px;
+  text-align: left;
+}
+
+.skill-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0A1956;
+  margin-bottom: 4px;
+}
+
+.skill-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: rgba(10, 25, 86, 0.12);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0A1956, #2563EB);
+  border-radius: 10px;
+}
+
+/* Sokongan High Contrast untuk Experience */
+body.high-contrast .timeline {
+  border-left-color: #FFFF00;
+}
+
+body.high-contrast .timeline-item {
+  background: #000000;
+  border-color: #FFFF00;
+}
+
+body.high-contrast .timeline-dot,
+body.high-contrast .timeline-date,
+body.high-contrast .skill-bar-fill {
+  background: #FFFF00;
+  color: #000000;
+}
+
+body.high-contrast .timeline-title,
+body.high-contrast .timeline-org,
+body.high-contrast .timeline-desc,
+body.high-contrast .skill-label {
+  color: #FFFF00;
+}
+/* Gaya Kad Ahli Keluarga (Family Grid) */
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.member-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(10, 25, 86, 0.12);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.member-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.member-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #0A1956;
+  flex-shrink: 0;
+}
+
+.member-role {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #0A1956;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 3px;
+}
+
+.member-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0A1956;
+}
+
+.member-detail {
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.family-banner {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 6px 16px rgba(10, 25, 86, 0.15);
+  margin-bottom: 12px;
+}
+
+@media (max-width: 650px) {
+  .family-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sokongan High Contrast untuk Family */
+body.high-contrast .member-card {
+  background: #000000;
+  border-color: #FFFF00;
+}
+
+body.high-contrast .member-role {
+  background: #FFFF00;
+  color: #000000;
+}
+
+body.high-contrast .member-name,
+body.high-contrast .member-detail {
+  color: #FFFF00;
+}
+/* Gaya Filter & Grid Galeri */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+.filter-btn {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(10, 25, 86, 0.2);
+  color: #0A1956;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #0A1956;
+  color: #FFFFFF;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.photo-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(10, 25, 86, 0.14);
+  cursor: pointer;
+  aspect-ratio: 1 / 1;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+  display: block;
+}
+
+.photo-card:hover img {
+  transform: scale(1.08);
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(10, 25, 86, 0.88));
+  color: #FFFFFF;
+  padding: 20px 10px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.photo-card:hover .photo-caption {
+  opacity: 1;
+}
+
+/* Lightbox Modal (Pop-up Gambar Penuh) */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  inset: 0;
+  background: rgba(10, 25, 86, 0.85);
+  backdrop-filter: blur(6px);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 75vh;
+  border-radius: 18px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.lightbox-caption {
+  color: #FFFFFF;
+  margin-top: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  background: #FFFFFF;
+  color: #0A1956;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Gaya Photo Gallery & Lightbox */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(10, 25, 86, 0.12);
+  cursor: pointer;
+  height: 220px;
+  background: rgba(255, 255, 255, 0.7);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(10, 25, 86, 0.22);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(10, 25, 86, 0.88));
+  color: #FFFFFF;
+  padding: 20px 12px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Lightbox Modal (Bila Klik Gambar) */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 25, 86, 0.88);
+  z-index: 9999;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lightbox img {
+  max-width: 85%;
+  max-height: 75vh;
+  border-radius: 16px;
+  border: 3px solid #FFFFFF;
+}
+
+.lightbox p {
+  color: #FFFFFF;
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #FFFFFF;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media (max-width: 750px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sokongan High Contrast untuk Gallery */
+body.high-contrast .filter-btn {
+  background: #000000;
+  color: #FFFF00;
+  border-color: #FFFF00;
+}
+
+body.high-contrast .filter-btn.active {
+  background: #FFFF00;
+  color: #000000;
+}
+/* Gaya Kategori Per Row (Netflix-Style Horizontal Shelf) */
+.shelf-section {
+  margin-top: 26px;
+}
+
+.shelf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.shelf-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0A1956;
+}
+
+.shelf-hint {
+  font-size: 0.78rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+/* Row Melintang (Boleh Scroll Kiri-Kanan Macam Netflix) */
+.netflix-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-snap-type: x mandatory;
+}
+
+.netflix-row::-webkit-scrollbar {
+  height: 7px;
+}
+
+.netflix-row::-webkit-scrollbar-thumb {
+  background: rgba(10, 25, 86, 0.25);
+  border-radius: 10px;
+}
+
+/* Kad Poster Netflix (Review Muncul Dalam Gambar Bila Hover) */
+.poster-card {
+  position: relative;
+  flex: 0 0 230px; /* Lebar poster menegak macam Netflix */
+  height: 330px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 6px 16px rgba(10, 25, 86, 0.16);
+  scroll-snap-align: start;
+  cursor: pointer;
+  background: #0A1956;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.poster-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(10, 25, 86, 0.28);
+}
+
+.poster-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+.poster-card:hover img {
+  transform: scale(1.06);
+  filter: brightness(0.32); /* Gelapkan gambar supaya teks review jelas */
+}
+
+/* Lencana Rating Sentiasa Nampak di Penjuru Atas */
+.poster-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(10, 25, 86, 0.88);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  z-index: 2;
+}
+
+/* Overlay Ulasan Dalam Gambar */
+.poster-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #FFFFFF;
+  background: linear-gradient(to top, rgba(10, 25, 86, 0.95) 15%, rgba(10, 25, 86, 0.4) 60%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.poster-card:hover .poster-overlay,
+.poster-card:focus .poster-overlay {
+  opacity: 1;
+}
+
+.poster-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #FFFFFF;
+}
+
+.poster-stars {
+  font-size: 0.78rem;
+  margin-bottom: 8px;
+  color: #FDE047;
+}
+
+.poster-review {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #F1F5F9;
+}
+
+/* Row 2: Kad Food & Cafes (Bentuk Segi Empat Sama / Landscape) */
+.cafe-card {
+  flex: 0 0 270px;
+  height: 230px;
+}
+
+/* Row 3: Kad Life Notes (Teks + Gambar Mini) */
+.life-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.life-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(10, 25, 86, 0.14);
+  border-radius: 18px;
+  padding: 14px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.life-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.life-thumb {
+  width: 95px;
+  height: 95px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid #FFFFFF;
+}
+
+@media (max-width: 700px) {
+  .life-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sokongan High Contrast */
+body.high-contrast .shelf-title,
+body.high-contrast .shelf-hint {
+  color: #FFFF00;
+}
+
+body.high-contrast .life-card {
+  background: #000000;
+  border-color: #FFFF00;
+}
+/* Bagi tajuk poster dalam Journal jadi putih & jelas */
+.journal-card h3,
+.journal-card h4,
+.poster-card h3,
+.poster-card h4,
+.poster-info h3,
+.poster-info h4,
+.poster-overlay h3,
+.poster-overlay h4 {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85) !important;
+}
+/* Butang Kawalan Play/Pause & Next */
+.music-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.ctrl-btn {
+  background: rgba(10, 25, 86, 0.1);
+  color: #0A1956;
+  border: 1.5px solid #0A1956;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.ctrl-btn:hover {
+  background: #0A1956;
+  color: #FFFFFF;
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 0 4px 10px rgba(10, 25, 86, 0.25);
+}
+
+/* Senarai Lagu Boleh Scroll (Design Asal Kekal) */
+.song-list {
+  list-style: none;
+  padding: 0 4px 0 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 168px;
+  overflow-y: auto;
+}
+
+.song-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.song-list::-webkit-scrollbar-track {
+  background: rgba(10, 25, 86, 0.06);
+  border-radius: 10px;
+}
+
+.song-list::-webkit-scrollbar-thumb {
+  background: rgba(10, 25, 86, 0.35);
+  border-radius: 10px;
+}
+
+.song-list::-webkit-scrollbar-thumb:hover {
+  background: #0A1956;
+}
+
+/* Gaya Setiap Kotak Lagu (Design Asal) */
+.song-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.song-item strong {
+  display: block;
+  font-size: 0.84rem;
+  color: #0A1956;
+}
+
+.song-item span {
+  font-size: 0.74rem;
+  opacity: 0.8;
+}
+
+.play-badge {
+  font-size: 0.75rem !important;
+  opacity: 0 !important;
+  color: #0A1956;
+  font-weight: bold;
+  transition: opacity 0.2s ease;
+}
+
+.song-item:hover {
+  background: rgba(255, 255, 255, 0.92);
+  border-left: 3px solid #0A1956;
+  transform: translateX(4px);
+}
+
+.song-item:hover .play-badge,
+.song-item.active-song .play-badge {
+  opacity: 1 !important;
+}
+
+.song-item.active-song {
+  background: rgba(10, 25, 86, 0.1);
+  border-left: 3px solid #0A1956;
+}
+
+/* Kawalan Bawah & Hover Effect */
+.player-dock {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(10, 25, 86, 0.12);
+  opacity: 0.35;
+  transform: translateY(3px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.music-card:hover .player-dock,
+.music-card.is-playing .player-dock {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Garis Minit / Progress Bar */
+.progress-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0A1956;
+  margin-bottom: 8px;
+}
+
+#seekBar {
+  flex: 1;
+  height: 4px;
+  accent-color: #0A1956;
+  cursor: pointer;
+}
+
+/* Susunan Butang & Volume Sejajar */
+.controls-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  background: rgba(255, 255, 255, 0.8);
+  color: #0A1956;
+  border: 1.5px solid #0A1956;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.ctrl-btn.main-play {
+  width: 36px;
+  height: 36px;
+  background: #0A1956;
+  color: #FFFFFF;
+}
+
+.ctrl-btn:hover {
+  background: #0A1956;
+  color: #FFFFFF;
+  transform: scale(1.1);
+}
+
+/* Gaya Kawalan Volume */
+.volume-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(10, 25, 86, 0.06);
+  padding: 4px 8px;
+  border-radius: 20px;
+}
+
+.vol-icon-btn {
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+#volumeBar {
+  width: 55px;
+  height: 4px;
+  accent-color: #0A1956;
+  cursor: pointer;
+}
+.family-map-container {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 850px) {
+  .family-map-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* CSS Khusus Halaman Family Sahaja */
+.family-page-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.family-box {
+  width: 100%;
+  max-width: 620px;
+  text-align: center;
+  margin: 0 auto;
+  padding: 28px 32px;
+}
+
+.bottom-nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  max-width: 460px;
+  margin: 22px auto 0 auto;
+}
+
+.pill-nav-btn {
+  display: inline-block;
+  background-color: #0A1956;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(10, 25, 86, 0.25);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pill-nav-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.member-portrait {
+  width: 165px;
+  height: 165px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #0A1956;
+  display: block;
+  margin: 0 auto;
+}
+
+.role-badge {
+  display: inline-block;
+  background: #0A1956;
+  color: #FFFFFF;
+  padding: 5px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery | NHS Space</title>
+  <link rel="icon" type="image/x-icon" href="Image/Icon.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-image: url('Image/Background.jpg');
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: 100% 100%;
+    }
+
+    /* Gaya Khas Gallery Supaya 3 Kolum Sekata & Tak Lari */
+    .gallery-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 16px !important;
+      margin-top: 14px !important;
+      width: 100% !important;
+    }
+
+    .gallery-item {
+      position: relative !important;
+      width: 100% !important;
+      height: 220px !important;
+      border-radius: 16px !important;
+      overflow: hidden !important;
+      border: 2px solid #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(10, 25, 86, 0.14) !important;
+      background: rgba(255, 255, 255, 0.8) !important;
+      cursor: pointer !important;
+      grid-column: auto !important;
+      grid-row: auto !important;
+      transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px) !important;
+      box-shadow: 0 8px 20px rgba(10, 25, 86, 0.24) !important;
+    }
+.gallery-item img,
+.gallery-item video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+    .gallery-caption {
+      position: absolute !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      background: linear-gradient(transparent, rgba(10, 25, 86, 0.9)) !important;
+      color: #FFFFFF !important;
+      padding: 20px 12px 10px !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+    }
+
+    @media (max-width: 750px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    .vid-toggle-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  background: rgba(10, 25, 86, 0.78);
+  color: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.vid-toggle-btn:hover {
+  background: #0A1956;
+  transform: scale(1.1);
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation Bar -->
+    <nav>
+      <a href="index.html" class="brand">NHS Space</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="biodata.html">Biodata</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="family.html">Family</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="journal.html">Journal</a></li>
+      </ul>
+      <!-- Accessibility Controls -->
+      <div class="access-btn">
+        <button type="button" onclick="changeFontSize(1)" title="Increase Text Size">A+</button>
+<button type="button" onclick="changeFontSize(-1)" title="Decrease Text Size">A-</button>
+<button type="button" onclick="resetFontSize()" title="Reset Text Size">↺</button>
+      </div>
+    </nav>
+
+    <!-- Main Content: Bento Photo Gallery -->
+    <main style="margin-top: 20px;">
+      <section class="bento-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+          <div>
+            <h1 style="margin-top: 2px;">📸 Say CHEESE!</h1>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+            <button class="filter-btn" onclick="filterGallery('random', this)">Random</button>
+            <button class="filter-btn" onclick="filterGallery('friends', this)">Friends</button>
+            <button class="filter-btn" onclick="filterGallery('aesthetics', this)">Aesthetics</button>
+          </div>
+        </div>
+
+        <p style="font-size: 0.88rem; margin-bottom: 10px;">
+          Click on any photo to view it in full size.
+        </p>
+
+        <!-- Gallery Grid (6 Kotak Sama Besar: 3 Atas, 3 Bawah) -->
+        <div class="gallery-grid">
+          <!-- Photo 1 (Random) -->
+          <div class="gallery-item" data-category="random" onclick="openLightbox(this)">
+            <img src="Image/Sorak.jpeg" alt="Sorakan">
+            <div class="gallery-caption">Sorakan &gt;w&lt;</div>
+          </div>
+
+          <!-- Photo 2 (Friends - Video dengan Butang Pause/Play) -->
+<div class="gallery-item" data-category="friends" onclick="openLightbox(this)">
+  <video src="Image/fav.mp4" autoplay muted loop playsinline></video>
+  <button type="button" class="vid-toggle-btn" onclick="toggleCardVideo(event, this)" title="Pause/Play Video">⏸️</button>
+  <div class="gallery-caption">Favorite People</div>
+</div>
+
+          <!-- Photo 3 (Aesthetics) -->
+          <div class="gallery-item" data-category="aesthetics" onclick="openLightbox(this)">
+            <img src="Image/sunset.jpeg" alt="Evening Sky">
+            <div class="gallery-caption">Beautiful.</div>
+          </div>
+
+          <!-- Photo 4 (Random) -->
+          <div class="gallery-item" data-category="random" onclick="openLightbox(this)">
+            <img src="Image/Alpha.jpeg" alt="Daily Snapshot">
+            <div class="gallery-caption">PERKOM</div>
+          </div>
+
+          <!-- Photo 5 (Friends) -->
+          <div class="gallery-item" data-category="friends" onclick="openLightbox(this)">
+            <img src="Image/muah.jpeg" alt="Weekend Hangout">
+            <div class="gallery-caption">5 Heroine</div>
+          </div>
+
+          <!-- Photo 6 (Aesthetics) -->
+          <div class="gallery-item" data-category="aesthetics" onclick="openLightbox(this)">
+            <img src="Image/eh.jpeg" alt="Study Desk">
+            <div class="gallery-caption">hihi-MJ</div>
+          </div>
+       
+        <!-- Photo 7 (Random) -->
+          <div class="gallery-item" data-category="random" onclick="openLightbox(this)">
+            <img src="Image/fedup.jpeg" alt="Exam Day">
+            <div class="gallery-caption">Crashing out btw.</div>
+          </div>
+
+          <!-- Photo 8 (Random) -->
+          <div class="gallery-item" data-category="random" onclick="openLightbox(this)">
+            <img src="Image/barbie.jpeg" alt="tuff">
+            <div class="gallery-caption">Ever seen a Barbie wearing a hijab?</div>
+          </div>
+
+          <!-- Photo 9 (Friends) -->
+          <div class="gallery-item" data-category="friends" onclick="openLightbox(this)">
+            <img src="Image/fam.jpeg" alt="pretty">
+            <div class="gallery-caption">Perfect it is.</div>
+          </div>
+
+          <!-- Photo 10 (Friends) -->
+          <div class="gallery-item" data-category="friends" onclick="openLightbox(this)">
+            <img src="Image/blindbox.jpeg" alt="mr.diy">
+            <div class="gallery-caption">"if you buy, i will buy too"</div>
+          </div>
+
+          <!-- Photo 11 (Friends) -->
+          <div class="gallery-item" data-category="friends" onclick="openLightbox(this)">
+            <img src="Image/mixue.jpeg" alt="mixue">
+            <div class="gallery-caption">Stress</div>
+          </div>
+
+          <!-- Photo 12 (Random) -->
+          <div class="gallery-item" data-category="random" onclick="openLightbox(this)">
+            <img src="Image/translate.jpeg" alt="we had to">
+            <div class="gallery-caption">"need two translator to verify the originality"</div>
+          </div>
+
+          <!-- Photo 13 (Random) -->
+          <div class="gallery-item" data-category="random" onclick="openLightbox(this)">
+            <img src="Image/clamp.jpeg" alt="bro.">
+            <div class="gallery-caption">haha.</div>
+          </div>
+
+          <!-- Photo 14(Aesthetics) -->
+          <div class="gallery-item" data-category="aesthetics" onclick="openLightbox(this)">
+            <img src="Image/semester1.jpeg" alt="Study Desk">
+            <div class="gallery-caption">sem 1</div>
+          </div>
+
+           <!-- Photo 15(Aesthetics) -->
+          <div class="gallery-item" data-category="aesthetics" onclick="openLightbox(this)">
+            <img src="Image/idk.jpeg" alt="Study Desk">
+            <div class="gallery-caption">:O</div>
+          </div>
+
+          <!-- Photo 16(Aesthetics) -->
+          <div class="gallery-item" data-category="aesthetics" onclick="openLightbox(this)">
+            <img src="Image/again.jpeg" alt="Study Desk">
+            <div class="gallery-caption">hm</div>
+          </div>
+
+          <!-- Photo 17(Aesthetics) -->
+          <div class="gallery-item" data-category="aesthetics" onclick="openLightbox(this)">
+            <img src="Image/city.jpeg" alt="Study Desk">
+            <div class="gallery-caption">home?</div>
+          </div>
+
+           <!-- Photo 18 (Friends) -->
+          <div class="gallery-item" data-category="friends" onclick="openLightbox(this)">
+            <img src="Image/them.jpeg" alt="mixue">
+            <div class="gallery-caption">:3</div>
+          </div>
+                <!-- Photo 19 (Random - Video dengan Butang Pause/Play) -->
+<div class="gallery-item" data-category="random" onclick="openLightbox(this)">
+  <video src="Image/bulat.mp4" autoplay muted loop playsinline></video>
+  <button type="button" class="vid-toggle-btn" onclick="toggleCardVideo(event, this)" title="Pause/Play Video">⏸️</button>
+  <div class="gallery-caption">greed.</div>
+</div>
+
+ <!-- Photo 20 (Random - Video dengan Butang Pause/Play) -->
+<div class="gallery-item" data-category="random" onclick="openLightbox(this)">
+  <video src="Image/firework.mp4" autoplay muted loop playsinline></video>
+  <button type="button" class="vid-toggle-btn" onclick="toggleCardVideo(event, this)" title="Pause/Play Video">⏸️</button>
+  <div class="gallery-caption">life.</div>
+</div>
+
+ <!-- Photo 21(Random - Video dengan Butang Pause/Play) -->
+<div class="gallery-item" data-category="random" onclick="openLightbox(this)">
+  <video src="Image/k9.mp4" autoplay muted loop playsinline></video>
+  <button type="button" class="vid-toggle-btn" onclick="toggleCardVideo(event, this)" title="Pause/Play Video">⏸️</button>
+  <div class="gallery-caption">i love k9</div>
+</div>
+
+          </div>
+        <!-- Quick Page Navigation (Duduk Kemas di Bawah) -->
+        <div style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center;">
+          <a href="family.html" class="btn-primary">&larr; Previous: Family</a>
+          <a href="journal.html" class="btn-primary">Next: Journal &rarr;</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>
+        <strong>Statement of Responsibility:</strong> Created &amp; maintained by Nurulhuda Syafiqah for IMD318 &nbsp;|&nbsp; 
+        &copy; 2026 NHS Space. All Rights Reserved. &nbsp;|&nbsp; 
+        <b>Created:</b> 15 Nov 2026 &nbsp;|&nbsp; <b>Last Updated:</b> 2 Dec 2026
+      </p>
+    </footer>
+  </div>
+
+  <!-- JavaScript for Accessibility, Filter & Lightbox -->
+ <!-- Lightbox Modal (Sokong Gambar & Video) -->
+<div id="lightboxModal" class="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">&times;</span>
+  <img id="lightboxImg" src="" alt="Full View" style="display: none;">
+  <video id="lightboxVid" src="" controls playsinline style="display: none; width: auto !important; max-width: 85vw !important; max-height: 75vh !important; border-radius: 16px; border: 3px solid #FFFFFF; background: #000;" onclick="event.stopPropagation()"></video>
+  <p id="lightboxCaption"></p>
+</div>
+  <!-- JavaScript for Accessibility, Filter & Lightbox -->
+  <script>
+    let currentFontSize = 16;
+    function changeFontSize(step) {
+      currentFontSize += step;
+      document.body.style.fontSize = currentFontSize + "px";
+    }
+    
+
+    function toggleContrast() {
+      document.body.classList.toggle("high-contrast");
+    }
+
+    function filterGallery(category, btnElement) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      const items = document.querySelectorAll('.gallery-item');
+      items.forEach(item => {
+        if (category === 'all' || item.getAttribute('data-category') === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    function openLightbox(element) {
+  const img = element.querySelector('img');
+  const vid = element.querySelector('video');
+  const captionText = element.querySelector('.gallery-caption').innerText;
+
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxVid = document.getElementById('lightboxVid');
+
+  if (vid) {
+    lightboxImg.style.display = 'none';
+    lightboxVid.style.display = 'block';
+    lightboxVid.src = vid.src;
+    lightboxVid.play();
+  } else if (img) {
+    lightboxVid.style.display = 'none';
+    lightboxVid.pause();
+    lightboxImg.style.display = 'block';
+    lightboxImg.src = img.src;
+  }
+
+  document.getElementById('lightboxCaption').innerText = captionText;
+  document.getElementById('lightboxModal').style.display = 'flex';
+}
+
+function closeLightbox() {
+  const lightboxVid = document.getElementById('lightboxVid');
+  lightboxVid.pause();
+  lightboxVid.src = "";
+  document.getElementById('lightboxModal').style.display = 'none';
+}
+function toggleCardVideo(event, btn) {
+  // Halang lightbox daripada terbuka bila tekan butang pause/play
+  event.stopPropagation();
+
+  const card = btn.closest('.gallery-item');
+  const video = card.querySelector('video');
+
+  if (video.paused) {
+    video.play();
+    btn.innerText = '⏸️';
+  } else {
+    video.pause();
+    btn.innerText = '▶️';
+  }
+}
+  </script>
+</body>
+</html>

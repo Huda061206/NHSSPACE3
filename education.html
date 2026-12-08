@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Education | NHS Space</title>
+  <link rel="icon" type="image/x-icon" href="Image/Icon.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-image: url('Image/Background.jpg');
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: 100% 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation Bar -->
+    <nav>
+      <a href="index.html" class="brand">NHS Space</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="biodata.html">Biodata</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="education.html" class="active">Education</a></li>
+        <li><a href="family.html">Family</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="journal.html">Journal</a></li>
+      </ul>
+      <!-- Accessibility Controls -->
+      <div class="access-btn">
+        <button type="button" onclick="changeFontSize(1)" title="Increase Text Size">A+</button>
+<button type="button" onclick="changeFontSize(-1)" title="Decrease Text Size">A-</button>
+<button type="button" onclick="resetFontSize()" title="Reset Text Size">↺</button>
+      </div>
+    </nav>
+
+    <!-- Bento Grid Layout for Education -->
+    <main class="bento-grid">
+      
+      <!-- Left Column: Academic Summary & Achievements -->
+      <section class="bento-card card-hero" style="align-items: stretch; text-align: left;">
+        <div style="text-align: center;">
+          <h1 style="margin-top: 4px;">Academic Background</h1>
+          <p style="margin-top: 8px; line-height: 1.5; font-size: 0.9rem;">
+            My learning milestones from primary school up to pursuing a Diploma in Information Management at <abbr title="Universiti Teknologi MARA">UiTM</abbr>.
+          </p>
+        </div>
+
+        <hr style="margin: 14px 0; border: 0.5px solid rgba(10, 25, 86, 0.15);">
+
+        <div>
+          <h3>Academic Highlights</h3>
+          <table class="bio-table" style="font-size: 0.85rem;">
+            <tr>
+              <th>Current CGPA</th>
+              <td>3.56 (Dean's List)</td>
+            </tr>
+            <tr>
+              <th>SPM Result</th>
+              <td>1A 3A- 1B 1B+ 1D</td>
+            </tr>
+            <tr>
+              <th>UPSR Result</th>
+              <td>4A 2B</td>
+            </tr>
+            <th>UPSRA Result</th>
+              <td>6A 2B</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right Column: Educational Institutions Timeline -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        
+        <section class="bento-card">
+          <h3>Academic Journey</h3>
+          
+          <div class="timeline">
+            <!-- University -->
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <span class="timeline-date">2024 – Present</span>
+              <h4 class="timeline-title">Diploma in Information Management (CDIM110)</h4>
+              <p class="timeline-org">Universiti Teknologi MARA (UiTM) Cawangan Johor, Kampus Segamat</p>
+              <ul class="timeline-desc">
+                <li>Focusing on records/Archive management, library science, database systems, and web content design.</li>
+                <li>Active member of the Non-Resident club</li>
+              </ul>
+            </div>
+
+            <!-- Secondary School -->
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <span class="timeline-date">2019 – 2023</span>
+              <h4 class="timeline-title">Sijil Pelajaran Malaysia (SPM)</h4>
+              <p class="timeline-org">Sekolah Menengah Kebangsaan (SMK)</p>
+              <ul class="timeline-desc">
+                <li>Completed secondary education in the Pemprosesan Makanan / Food processing</li>
+                <li>Served as a Secretary of the Computer Club.</li>
+              </ul>
+            </div>
+
+            <!-- Primary School -->
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <span class="timeline-date">2013 – 2018</span>
+              <h4 class="timeline-title">Ujian Pencapaian Sekolah Rendah (UPSR)</h4>
+              <p class="timeline-org">Sekolah Kebangsaan (SK)</p>
+              <ul class="timeline-desc">
+                <li>Built early academic foundations and participated actively in co-curricular sports and served as a library prefect.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Quick Page Navigation -->
+          <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+            <a href="experience.html" class="btn-primary">&larr; Previous: Experience</a>
+            <a href="family.html" class="btn-primary">Next: Family &rarr;</a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        <strong>Statement of Responsibility:</strong> Created &amp; maintained by Nurulhuda Syafiqah for IMD318 &nbsp;|&nbsp; 
+        &copy; 2026 NHS Space. All Rights Reserved. &nbsp;|&nbsp; 
+        <b>Created:</b> 15 Nov 2026 &nbsp;|&nbsp; <b>Last Updated:</b> 2 Dec 2026
+      </p>
+    </footer>
+  </div>
+
+  <!-- JavaScript for Accessibility -->
+  <script>
+    let currentSize = 100; // Saiz asal dalam peratus (100%)
+
+function changeFontSize(step) {
+  // Hadkan pembesaran antara 80% hingga 130% supaya layout tak pecah
+  if (step > 0 && currentSize < 130) {
+    currentSize += 10;
+  } else if (step < 0 && currentSize > 80) {
+    currentSize -= 10;
+  }
+  document.documentElement.style.fontSize = currentSize + "%";
+}
+
+function resetFontSize() {
+  currentSize = 100;
+  document.documentElement.style.fontSize = "100%";
+  document.body.style.fontSize = ""; // Padam gaya lama kalau ada
+}
+  </script>
+</body>
+</html>

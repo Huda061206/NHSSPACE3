@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biodata | NHS Space</title>
+  <link rel="icon" type="image/x-icon" href="Image/icon2.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-image: url('Image/Background.jpg');
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: 100% 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation Bar -->
+    <nav>
+      <a href="index.html" class="brand">NHS Space</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="biodata.html" class="active">Biodata</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="family.html">Family</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="journal.html">Journal</a></li>
+      </ul>
+      <!-- Accessibility Controls -->
+      <div class="access-btn">
+        <button type="button" onclick="changeFontSize(1)" title="Increase Text Size">A+</button>
+<button type="button" onclick="changeFontSize(-1)" title="Decrease Text Size">A-</button>
+<button type="button" onclick="resetFontSize()" title="Reset Text Size">↺</button>
+      </div>
+    </nav>
+
+    <!-- Bento Grid Layout for Biodata -->
+    <main class="bento-grid">
+      
+      <!-- Left Column: Profile Summary & Life Motto -->
+      <section class="bento-card card-hero">
+        <img src="Image/baby.jpeg" alt="Nurulhuda Syafiqah Portrait" class="profile-pic">
+        <div>
+          <p><strong>⋆｡‧˚ʚ🧸ɞ˚‧｡⋆</strong></p>
+          <h1>About Me</h1>
+          <p style="margin-top: 8px; line-height: 1.6; font-size: 0.92rem;">
+            Just a final-year <b>Information Management</b> student at 
+            <abbr title="Universiti Teknologi MARA">UiTM</abbr> Segamat, Johor.
+          </p>
+          <blockquote class="motto-box">
+            "What a beautiful day to not cry and crash out"
+          </blockquote>
+          <br>
+          <img src="Image/icon2.png" alt="Nurulhuda Syafiqah Portrait" class="profile-pic">
+        </div>
+      </section>
+
+      <!-- Right Column: Detailed Biodata Table & Interests -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        
+        <!-- Card 2: Personal Particulars Table -->
+        <section class="bento-card card hero">
+          <h3>Biodata</h3> 
+          <table class="bio-table">
+            <tr>
+              <th>Full Name</th>
+              <td>Nurulhuda Syafiqah</td>
+            </tr>
+            <tr>
+              <th>Nickname</th>
+              <td>Huda / Syah </td>
+            </tr>
+            <tr>
+              <th>Age</th>
+              <td>20 Years Old</td>
+            </tr>
+            <tr>
+              <th>Date of Birth</th>
+              <td>04 December 2006</td>
+            </tr>
+            <tr>
+              <th>Place of Birth</th>
+              <td>Kota Kinabalu, Sabah</td>
+            </tr>
+            <tr>
+              <th>Nationality</th>
+              <td>Malaysian</td>
+            </tr>
+            <tr>
+              <th>Studies at</th>
+              <td>Uitm Segamat, Johor</td>
+            </tr>
+            <tr>
+              <th>Email</th>
+              <td><a href="mailto:nurulhudasyafiqah06@gmail.com?subject=Hello%20from%20NHS%20Space!">nurulhudasyafiqah06@gmail.com</a></td>
+            </tr>
+          </table>
+        </section>
+
+        <!-- Card 3: Hobbies, Favorites & Quick Navigation -->
+        <section class="bento-card card-hero">
+          <h3>⋆˚࿔ Hobbies &amp; Favorites 𝜗𝜚˚⋆</h3>
+          <ul class="tag-list">
+            <li>🎧 Listening to Music</li>
+            <li>🎮 Playing Games</li>
+            <li>🚞 Travelling</li>
+            <li>📱 Doomscrolling</li>
+            <li>🎬 Watching K-Dramas</li>
+          </ul>
+          <div style="margin-top: 18px; display: flex; justify-content: space-between; align-items: center;">
+          </div>
+        </section>
+
+        <section class="bento-card card-hero">
+        <h3>Likes</h3>
+        <ul class="tag-list">
+            <li>🎧 Listening to Music</li>
+            <li>🎮 Playing Games</li>
+            <li>🚞 Travelling</li>
+            <li>📱 Doomscrolling</li>
+            <li>🎬 Watching K-Dramas</li>
+            <li>🐱 Cats</li>
+            <li>🚗 Driving</li>
+            <li>🚲 Cycling</li>
+            <li>🥤 Any Drink except Pistachio Flavour.</li>
+            <li>K-POP</li>
+            <li>Ice Cream</li>
+          </ul>
+        <div style="margin-top: 18px; display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" class="btn-primary">&larr; Back to Home</a>
+            <a href="experience.html" class="btn-primary">Next: Experience &rarr;</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        <strong>Statement of Responsibility:</strong> Created &amp; maintained by Nurulhuda Syafiqah for IMD318 &nbsp;|&nbsp; 
+        &copy; 2026 NHS Space. All Rights Reserved. &nbsp;|&nbsp; 
+        <b>Created:</b> 15 Nov 2026 &nbsp;|&nbsp; <b>Last Updated:</b> 2 Dec 2026
+      </p>
+    </footer>
+  </div>
+
+  <!-- JavaScript for Accessibility -->
+  <script>
+    let currentSize = 100; // Saiz asal dalam peratus (100%)
+
+function changeFontSize(step) {
+  // Hadkan pembesaran antara 80% hingga 130% supaya layout tak pecah
+  if (step > 0 && currentSize < 130) {
+    currentSize += 10;
+  } else if (step < 0 && currentSize > 80) {
+    currentSize -= 10;
+  }
+  document.documentElement.style.fontSize = currentSize + "%";
+}
+
+function resetFontSize() {
+  currentSize = 100;
+  document.documentElement.style.fontSize = "100%";
+  document.body.style.fontSize = ""; // Padam gaya lama kalau ada
+}
+  </script>
+</body>
+</html>
